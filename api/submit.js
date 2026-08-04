@@ -2,10 +2,9 @@ const { neon } = require('@neondatabase/serverless');
 const nodemailer = require('nodemailer');
 
 module.exports = async function handler(req, res) {
-  // Only allow POST requests
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
-    return res.status(455).json({ error: 'Method Not Allowed' });
+    return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
   try {
@@ -21,32 +20,51 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: 'Database configuration missing' });
     }
 
-    // Initialize Neon DB connection
     const sql = neon(dbUrl);
 
-    // Auto-create submissions table if it does not exist
-    await sql`
-      CREATE TABLE IF NOT EXISTS submissions (
-        id SERIAL PRIMARY KEY,
-        form_type VARCHAR(50) NOT NULL,
-        data JSONB NOT NULL,
-        file_name TEXT,
-        file_data TEXT,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `;
+    // Map each formType to its respective table structure and insert the record
+    if (formType === 'newsletter') {
+      const email = data.newsletter_email;
+      if (!email) return res.status(400).json({ error: 'Email is required' });
+      await sql`
+        INSERT INTO newsletter_subscribers (email)
+        VALUES (${email})
+        ON CONFLICT (email) DO NOTHING;
+      `;
+    } else if (formType === 'enrollment') {
+      await sql`
+        INSERT INTO enrollments (name, email, phone, program, payment_status, payment_reference, message)
+        VALUES (${data.name}, ${data.email}, ${data.phone}, ${data.program}, ${data.payment_status}, ${data.payment_reference || null}, ${data.message || null});
+      `;
+    } else if (formType === 'service-request') {
+      await sql`
+        INSERT INTO service_requests (name, email, phone, service, message)
+        VALUES (${data.name}, ${data.email}, ${data.phone || null}, ${data.service}, ${data.message || null});
+      `;
+    } else if (formType === 'join-talent') {
+      const cvName = file ? file.name : null;
+      const cvData = file ? file.base64 : null;
+      await sql`
+        INSERT INTO talent_network (name, email, phone, talent_area, experience, location, work_preference, availability, profile_link, cv_name, cv_data, profile)
+        VALUES (${data.name}, ${data.email}, ${data.phone || null}, ${data.talent_area}, ${data.experience}, ${data.location || null}, ${data.work_preference || null}, ${data.availability || null}, ${data.profile_link || null}, ${cvName}, ${cvData}, ${data.profile || null});
+      `;
+    } else if (formType === 'hire-talent') {
+      const briefName = file ? file.name : null;
+      const briefData = file ? file.base64 : null;
+      await sql`
+        INSERT INTO talent_requests (name, email, organisation, role, engagement_type, work_arrangement, message, role_brief_name, role_brief_data)
+        VALUES (${data.name}, ${data.email}, ${data.organisation || null}, ${data.role}, ${data.engagement_type || null}, ${data.work_arrangement || null}, ${data.message || null}, ${briefName}, ${briefData});
+      `;
+    } else if (formType === 'contact') {
+      await sql`
+        INSERT INTO contacts (name, email, phone, interest, message)
+        VALUES (${data.name}, ${data.email}, ${data.phone || null}, ${data.interest || null}, ${data.message || null});
+      `;
+    } else {
+      return res.status(400).json({ error: `Unknown form type: ${formType}` });
+    }
 
-    // Insert the submission record into Neon DB
-    const fileName = file ? file.name : null;
-    const fileData = file ? file.base64 : null;
-    const serializedData = JSON.stringify(data);
-
-    await sql`
-      INSERT INTO submissions (form_type, data, file_name, file_data)
-      VALUES (${formType}, ${serializedData}::jsonb, ${fileName}, ${fileData});
-    `;
-
-    // Send email notification via Nodemailer if SMTP config is present
+    // Send email notification via Nodemailer
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = process.env.SMTP_PORT;
     const smtpUser = process.env.SMTP_USER;
@@ -64,7 +82,6 @@ module.exports = async function handler(req, res) {
         },
       });
 
-      // Build beautiful HTML email summary of the fields
       let htmlContent = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px; background-color: #ffffff;">
           <h2 style="color: #1f2937; margin-bottom: 20px; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;">
@@ -89,7 +106,6 @@ module.exports = async function handler(req, res) {
 
       const attachments = [];
       if (file && file.base64) {
-        // Base64 format is usually: "data:application/pdf;base64,..."
         const parts = file.base64.split(';base64,');
         const base64Data = parts.pop();
         
@@ -108,7 +124,7 @@ module.exports = async function handler(req, res) {
 
       htmlContent += `
           <div style="font-size: 12px; color: #9ca3af; margin-top: 30px; text-align: center;">
-            This submission has been saved securely to Neon database.
+            This submission has been saved securely to the Neon database.
           </div>
         </div>
       `;
@@ -123,7 +139,7 @@ module.exports = async function handler(req, res) {
 
       await transporter.sendMail(mailOptions);
     } else {
-      console.warn('Nodemailer configuration environment variables are missing. Skipping email send.');
+      console.warn('Nodemailer SMTP environment variables are missing. Skipping email send.');
     }
 
     return res.status(200).json({ success: true, message: 'Submission saved successfully' });
