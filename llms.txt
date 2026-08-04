@@ -1,0 +1,33 @@
+# Havantage Technologies
+
+> Havantage Technologies is a Nigeria-based provider of professional and technical training, corporate capability development, website strategy, software testing and professional talent placement for professionals, teams and organisations across Nigeria and Africa.
+
+## Main pages
+- [Home](https://www.havantage.com/): overview of Havantage training, services and talent placement.
+- [Programs](https://www.havantage.com/programs): current professional and technical training programs.
+- [Services](https://www.havantage.com/services): corporate training and specialist business and technology services.
+- [Talent Placement](https://www.havantage.com/talent-placement): hiring support and the professional talent network.
+- [About Havantage](https://www.havantage.com/about-us): company focus, audiences and delivery principles.
+- [Contact](https://www.havantage.com/contact): email, phone, WhatsApp and enquiry form.
+
+## Training programs
+- [Software Quality Assurance Professional Program](https://www.havantage.com/software-quality-assurance-training): 10-week live online training in manual testing, test design, defect reporting, API testing, web testing, regression testing, Cypress introduction, ISTQB CTFL preparation and career support.
+- [Career Advantage Program](https://www.havantage.com/career-advantage-program): 4-week professional development program in career strategy, professional positioning, executive communication, workplace influence, stakeholder management, promotion preparation and job-search readiness.
+
+## Services
+- [Workplace Advantage Program](https://www.havantage.com/workplace-advantage-program): corporate workplace training in strategic thinking, communication, stakeholder management, accountability, productivity and execution.
+- [Software Quality Assurance Team Training](https://www.havantage.com/software-quality-assurance-team-training): team training in test planning, test case design, defect reporting, regression testing, API and web testing, collaboration and release readiness.
+- [Website Strategy and Conversion Audit](https://www.havantage.com/website-strategy-conversion-audit): review of website positioning, content clarity, trust signals, service pages, visitor journeys, calls to action, lead capture, SEO, AI discoverability, mobile usability and conversion barriers.
+- [Software Testing and Quality Assurance Services](https://www.havantage.com/software-testing-quality-assurance): manual, functional, regression, API, integration and user-flow testing, defect reporting, confirmation testing and release-readiness assessment.
+- [Professional Talent Placement](https://www.havantage.com/talent-placement): role-based candidate sourcing and screening across technology, project delivery, business operations, commercial functions, risk, compliance, consulting and other specialist roles. Candidates may come from Havantage training programs or external sourcing and are reviewed against the employer requirement before shortlisting.
+
+## Direct actions
+- [Enroll in a program](https://www.havantage.com/join-class)
+- [Request corporate or specialist support](https://www.havantage.com/corporate-support)
+- [Hire talent](https://www.havantage.com/hire-talent)
+- [Join the talent network](https://www.havantage.com/join-talent-network)
+
+## Contact
+- Email: info.havantage@gmail.com
+- Phone and WhatsApp: +234 707 033 5649
+- Website: https://www.havantage.com/

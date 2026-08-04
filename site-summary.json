@@ -1,0 +1,68 @@
+{
+  "name": "Havantage Technologies",
+  "alternateName": "Havantage",
+  "url": "https://www.havantage.com/",
+  "description": "Havantage provides professional and technical training, corporate capability development, website strategy, software testing and professional talent placement in Nigeria and across Africa.",
+  "locationFocus": [
+    "Nigeria",
+    "Africa"
+  ],
+  "contact": {
+    "email": "info.havantage@gmail.com",
+    "telephone": "+2347070335649",
+    "whatsapp": "https://wa.me/2347070335649"
+  },
+  "programs": [
+    {
+      "name": "Software Quality Assurance Professional Program",
+      "url": "https://www.havantage.com/software-quality-assurance-training",
+      "duration": "10 weeks",
+      "price": {
+        "value": 100000,
+        "currency": "NGN"
+      }
+    },
+    {
+      "name": "Career Advantage Program",
+      "url": "https://www.havantage.com/career-advantage-program",
+      "duration": "4 weeks",
+      "price": {
+        "value": 50000,
+        "currency": "NGN"
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "Workplace Advantage Program",
+      "url": "https://www.havantage.com/workplace-advantage-program"
+    },
+    {
+      "name": "Software Quality Assurance Team Training",
+      "url": "https://www.havantage.com/software-quality-assurance-team-training"
+    },
+    {
+      "name": "Website Strategy and Conversion Audit",
+      "url": "https://www.havantage.com/website-strategy-conversion-audit"
+    },
+    {
+      "name": "Software Testing and Quality Assurance Services",
+      "url": "https://www.havantage.com/software-testing-quality-assurance"
+    },
+    {
+      "name": "Professional Talent Placement",
+      "url": "https://www.havantage.com/talent-placement",
+      "roles": [
+        "Technology and software",
+        "Project, product and business analysis",
+        "Business development and sales",
+        "Operations and administration",
+        "Risk, compliance and audit",
+        "Consulting and advisory",
+        "Other professional roles"
+      ],
+      "screening": "Role-based review may include CV and experience review, portfolio or work samples, communication checks, interviews, practical tasks, technical assessment, reference checks or identity checks where required."
+    }
+  ],
+  "lastReviewed": "2026-08-04"
+}
