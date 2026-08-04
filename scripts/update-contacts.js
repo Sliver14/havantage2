@@ -29,14 +29,19 @@ files.forEach(filePath => {
   let content = fs.readFileSync(filePath, 'utf8');
   let originalContent = content;
 
-  // Replace WhatsApp Link
-  content = content.replace(/2347070335649/g, '2348039591971');
+  // Replace WhatsApp Links (wa.me/...)
+  content = content.replace(/2347070335649/g, '2348021410492');
+  content = content.replace(/2348039591971/g, '2348021410492');
   
-  // Replace Tel Link and JSON-LD telephone
-  content = content.replace(/\+2347070335649/g, '+2348039591971');
+  // Replace Tel Links and JSON-LD telephone
+  content = content.replace(/\+2347070335649/g, '+2348021410492');
+  content = content.replace(/\+2348039591971/g, '+2348021410492');
   
-  // Replace display text (07070335649) with clean formatted number
-  content = content.replace(/07070335649/g, '0803 959 1971');
+  // Replace display text formats
+  content = content.replace(/07070335649/g, '0802 141 0492');
+  content = content.replace(/0803 959 1971/g, '0802 141 0492');
+  content = content.replace(/0707 033 5649/g, '0802 141 0492');
+  content = content.replace(/08039591971/g, '08021410492');
 
   if (content !== originalContent) {
     fs.writeFileSync(filePath, content, 'utf8');
