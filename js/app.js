@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function(){
         
         // Redirect to thank you page after a brief delay to allow mail client launch
         setTimeout(() => {
-          window.location.href = 'thank-you.html';
+          window.location.href = `thank-you.html?formType=${formType}`;
         }, 1200);
       }
 
@@ -159,4 +159,62 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
   });
   window.addEventListener('resize', function(){ if(window.innerWidth > 980) closeNav(); }, {passive:true});
+
+  // Handle dynamic Thank You page content based on formType query parameter
+  if (path === 'thank-you.html') {
+    const formTypeParam = params.get('formType');
+    const eyebrow = document.getElementById('ty-eyebrow');
+    const title = document.getElementById('ty-title');
+    const lead = document.getElementById('ty-lead');
+    const stepTitle = document.getElementById('ty-step-title');
+    const stepBody = document.getElementById('ty-step-body');
+    const btnPrimary = document.getElementById('ty-btn-primary');
+    const btnSecondary = document.getElementById('ty-btn-secondary');
+
+    if (formTypeParam === 'contact') {
+      if (eyebrow) eyebrow.textContent = 'Contact Request';
+      if (title) title.textContent = 'Thank you for reaching out!';
+      if (lead) lead.textContent = 'Your message has been received. Our team will review your message and get back to you shortly.';
+      if (stepTitle) stepTitle.textContent = 'Need a faster response?';
+      if (stepBody) stepBody.textContent = 'You can also chat with us directly on WhatsApp to get immediate answers to your inquiries.';
+      if (btnPrimary) {
+        btnPrimary.textContent = 'Chat on WhatsApp';
+        btnPrimary.href = 'https://wa.me/2348021410492';
+      }
+      if (btnSecondary) btnSecondary.remove();
+    } else if (formTypeParam === 'service-request') {
+      if (eyebrow) eyebrow.textContent = 'Service Request';
+      if (title) title.textContent = 'Request received successfully.';
+      if (lead) lead.textContent = 'Thank you for your interest in Havantage. We will review your request and get in touch to discuss details soon.';
+      if (stepTitle) stepTitle.textContent = 'Connect with our team';
+      if (stepBody) stepBody.textContent = 'If you would like to discuss your corporate training, QA support, or auditing requirements immediately, chat with us on WhatsApp.';
+      if (btnPrimary) {
+        btnPrimary.textContent = 'Discuss on WhatsApp';
+        btnPrimary.href = 'https://wa.me/2348021410492';
+      }
+      if (btnSecondary) btnSecondary.remove();
+    } else if (formTypeParam === 'join-talent') {
+      if (eyebrow) eyebrow.textContent = 'Talent Network';
+      if (title) title.textContent = 'Profile submitted successfully!';
+      if (lead) lead.textContent = 'Thank you for joining the Havantage Talent Network. We will keep your details on file and contact you when matching roles come up.';
+      if (stepTitle) stepTitle.textContent = 'Stay updated';
+      if (stepBody) stepBody.textContent = 'Stay connected with Havantage for professional tips, career updates, and ecosystem insights. Reach out or follow us on WhatsApp.';
+      if (btnPrimary) {
+        btnPrimary.textContent = 'Connect on WhatsApp';
+        btnPrimary.href = 'https://wa.me/2348021410492';
+      }
+      if (btnSecondary) btnSecondary.remove();
+    } else if (formTypeParam === 'hire-talent') {
+      if (eyebrow) eyebrow.textContent = 'Talent Placement Request';
+      if (title) title.textContent = 'Talent request received.';
+      if (lead) lead.textContent = 'Thank you for choosing Havantage. We will review your requirements and follow up with candidate details shortly.';
+      if (stepTitle) stepTitle.textContent = 'Accelerate your request';
+      if (stepBody) stepBody.textContent = 'If you have an urgent hiring requirement or would like to speak directly with our recruitment coordinator, send us a message.';
+      if (btnPrimary) {
+        btnPrimary.textContent = 'Chat with Recruitment Lead';
+        btnPrimary.href = 'https://wa.me/2348021410492';
+      }
+      if (btnSecondary) btnSecondary.remove();
+    }
+  }
 });
