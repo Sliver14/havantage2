@@ -29,19 +29,17 @@ files.forEach(filePath => {
   let content = fs.readFileSync(filePath, 'utf8');
   let originalContent = content;
 
-  // Replace WhatsApp Links (wa.me/...)
-  content = content.replace(/2347070335649/g, '2348021410492');
-  content = content.replace(/2348039591971/g, '2348021410492');
+  // Ensure WhatsApp links use the correct WhatsApp number
+  content = content.replace(/wa\.me\/2347070335649/g, 'wa.me/2348021410492');
+  content = content.replace(/wa\.me\/2348039591971/g, 'wa.me/2348021410492');
   
-  // Replace Tel Links and JSON-LD telephone
-  content = content.replace(/\+2347070335649/g, '+2348021410492');
-  content = content.replace(/\+2348039591971/g, '+2348021410492');
+  // Ensure Tel Links point to the contact phone number
+  content = content.replace(/href="tel:\+2348021410492"/g, 'href="tel:+2347070335649"');
+  content = content.replace(/href="tel:\+2348039591971"/g, 'href="tel:+2347070335649"');
   
-  // Replace display text formats
-  content = content.replace(/07070335649/g, '0802 141 0492');
-  content = content.replace(/0803 959 1971/g, '0802 141 0492');
-  content = content.replace(/0707 033 5649/g, '0802 141 0492');
-  content = content.replace(/08039591971/g, '08021410492');
+  // Ensure footer contact displays the correct phone number
+  content = content.replace(/href="tel:\+2347070335649">0802 141 0492<\/a>/g, 'href="tel:+2347070335649">0707 033 5649</a>');
+  content = content.replace(/<span>0802 141 0492<\/span>/g, '<span>0707 033 5649</span>');
 
   if (content !== originalContent) {
     fs.writeFileSync(filePath, content, 'utf8');

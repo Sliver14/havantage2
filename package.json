@@ -1,14 +1,13 @@
 {
   "name": "havantage-vercel-forms",
   "version": "1.0.0",
-  "description": "Havantage forms backend with Neon DB and Nodemailer on Vercel Serverless Functions",
+  "description": "Havantage forms backend with Neon DB on Vercel Serverless Functions",
   "main": "api/submit.js",
   "scripts": {
     "dev": "vercel dev"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^0.9.4",
-    "nodemailer": "^6.9.14"
+    "@neondatabase/serverless": "^0.9.4"
   },
   "devDependencies": {
     "dotenv": "^16.4.5"
