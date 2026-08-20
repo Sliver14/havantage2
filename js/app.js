@@ -91,36 +91,6 @@ document.addEventListener('DOMContentLoaded', function(){
         data[key] = value;
       });
       
-      function triggerMailtoAndRedirect() {
-        if (formType === 'newsletter') {
-          form.innerHTML = '<div class="form-status success" style="color: #10b981; background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 6px; font-size: 14px; line-height: 1.5; margin-top: 8px;">Subscribed successfully! Thank you.</div>';
-          return;
-        }
-        
-        const subject = `New ${formType.charAt(0).toUpperCase() + formType.slice(1)} Submission from ${data.name || data.email || 'Visitor'}`;
-        let body = `Form Details:\n`;
-        body += `=========================\n`;
-        for (const [key, value] of Object.entries(data)) {
-          const label = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-          body += `${label}: ${value}\n`;
-        }
-        body += `=========================\n`;
-        
-        if (fileInput && fileInput.files && fileInput.files[0]) {
-          body += `\nNote: Please attach your file (${fileInput.files[0].name}) to this email before sending.\n`;
-        }
-        
-        const mailtoUrl = `mailto:info.havantage@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        
-        // Open user's email client
-        window.location.href = mailtoUrl;
-        
-        // Redirect to thank you page after a brief delay to allow mail client launch
-        setTimeout(() => {
-          window.location.href = `thank-you.html?formType=${formType}`;
-        }, 1200);
-      }
-
       filePromise.then((fileDetails) => {
         const payload = {
           formType: formType,
@@ -137,13 +107,39 @@ document.addEventListener('DOMContentLoaded', function(){
         });
       })
       .then(response => {
-        // We trigger mailto regardless of success to ensure mail is sent using sender's email client
-        triggerMailtoAndRedirect();
+        if (!response.ok) {
+          throw new Error('Server responded with an error');
+        }
+        return response.json();
+      })
+      .then(resData => {
+        if (formType === 'newsletter') {
+          form.innerHTML = '<div class="form-status success" style="color: #10b981; background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 6px; font-size: 14px; line-height: 1.5; margin-top: 8px;">Subscribed successfully! Thank you.</div>';
+        } else {
+          window.location.href = `thank-you.html?formType=${formType}`;
+        }
       })
       .catch(error => {
-        console.error('Error submitting to database:', error);
-        // Fallback to mailto even if the database submission fails so user message is not lost
-        triggerMailtoAndRedirect();
+        console.error('Error submitting form:', error);
+        
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
+        
+        const statusDiv = document.createElement('div');
+        statusDiv.className = 'form-status error';
+        statusDiv.style.color = '#ef4444';
+        statusDiv.style.backgroundColor = '#fef2f2';
+        statusDiv.style.border = '1px solid #fca5a5';
+        statusDiv.style.padding = '12px 16px';
+        statusDiv.style.borderRadius = '6px';
+        statusDiv.style.fontSize = '14px';
+        statusDiv.style.lineHeight = '1.5';
+        statusDiv.style.marginTop = '12px';
+        statusDiv.textContent = 'Oops! Something went wrong while submitting. Please try again or email us directly.';
+        
+        form.appendChild(statusDiv);
       });
     });
   });
